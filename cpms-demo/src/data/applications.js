@@ -1,0 +1,1 @@
+export default [{id:1,driveId:1,company:"TechNova Solutions",role:"Software Engineer",appliedOn:"2026-07-12",status:"Shortlisted"},{id:2,driveId:3,company:"BrightCore Systems",role:"Graduate Engineer Trainee",appliedOn:"2026-06-26",status:"Under Review"}];
