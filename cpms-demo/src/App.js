@@ -10,7 +10,12 @@ import Loading from "./components/pages/Loading";
 import AdminDashboard from "./pages/AdminPages";
 import StudentPage from "./pages/admin/StudentManagement";
 import CompanyManagement from "./pages/admin/CompanyManagement";
-import PlacementDriveManagement from "./pages/admin/PlacementDriveManagement";
+import StudentDashboard from "./pages/student/StudentDashboard";
+import CompanyDashboard from "./pages/company/CompanyDashboard";
+import StudentPlacementDrive from "./pages/student/StudentPlacementDrive";
+import StudentApplication from "./pages/student/StudentApplication";
+import CompanyPlacementDrive from "./pages/company/CompanyPlacementDrive";
+import CompanyInterview from "./pages/company/CompanyInterview";
 
 function App() {
   const [authLoading, setAuthLoading] = useState(true);
@@ -38,6 +43,7 @@ function App() {
     const token = localStorage.getItem("token");
     const user = {
       role: role
+      // role: "company"
     }
     localStorage.setItem("user",JSON.stringify(user));
     const storedUser = JSON.parse(localStorage.getItem("user") || "null");
@@ -47,11 +53,11 @@ function App() {
   };
 
   const handleLogout = () => {
-    const token = localStorage.getItem("token");
-    const storedUser = JSON.parse(localStorage.getItem("user") || "null");
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
 
-    setIsLogin(!!token);
-    setUser(storedUser);
+    setIsLogin(false);
+    setUser(null);
   };
 
   if (authLoading) {
@@ -78,6 +84,8 @@ function App() {
                   <AdminDashboard />
                 ) : user?.role === "student" ? (
                   <StudentDashboard />
+                ) : user?.role === "company" ? (
+                  <CompanyDashboard />
                 ) : (
                   <Navigate to="/login" />
                 )
@@ -88,7 +96,21 @@ function App() {
                 <>
                   <Route path="/students" element={<StudentPage />} />
                   <Route path="/companies" element={<CompanyManagement />} />
-                  <Route path="/placement-drive" element={<PlacementDriveManagement />} />
+                </>
+              )}
+
+              {user?.role === "student" && (
+                <>
+                  <Route path="/placement-drive" element={<StudentPlacementDrive />} />
+                  <Route path="/applications" element={<StudentApplication />} />
+                </>
+              )}
+
+              {user?.role === "company" && (
+                <>
+                  <Route path="/company-dashboard" element={<CompanyDashboard />} />
+                  <Route path="/company-placement-drive" element={<CompanyPlacementDrive />} />
+                  <Route path="/company-interview" element={<CompanyInterview />} />
                 </>
               )}
 

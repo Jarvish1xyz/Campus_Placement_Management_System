@@ -195,17 +195,17 @@ function AdminDashboard() {
                         </div>
 
                         <div
-                            onClick={() => navigate("/placement-drives")}
+                            onClick={() => navigate("/students")}
                             className="cursor-pointer rounded-2xl border border-slate-200 bg-white p-5 hover:bg-slate-50 transition"
                         >
                             <CalendarDays className="mb-3 text-blue-600" />
 
                             <h4 className="font-bold text-slate-800">
-                                Placement Drives
+                                Manage Students
                             </h4>
 
                             <p className="text-xs text-slate-400">
-                                Schedule upcoming drives.
+                                Add or review student records.
                             </p>
                         </div>
 

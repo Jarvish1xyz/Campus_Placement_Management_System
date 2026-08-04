@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { GraduationCap, ChevronDown } from "lucide-react";
+import { GraduationCap, ChevronDown, Building2, UserRound, ShieldCheck } from "lucide-react";
 import { Button } from "../components/ui";
 import { useNavigate } from "react-router-dom";
 import API from "../api";
@@ -13,6 +13,11 @@ export default function LoginPage({ onLogin }) {
     const navigate = useNavigate();
 
     const dropdownRef = useRef(null);
+    const roleOptions = [
+        { value: "admin", label: "University Admin / TPO", icon: <ShieldCheck size={18} className="text-blue-600" /> },
+        { value: "student", label: "Student", icon: <UserRound size={18} className="text-blue-600" /> },
+        { value: "company", label: "Company", icon: <Building2 size={18} className="text-blue-600" /> },
+    ];
 
     useEffect(() => {
         const handleClickOutside = (e) => {
@@ -83,13 +88,14 @@ export default function LoginPage({ onLogin }) {
                         <button
                             type="button"
                             onClick={() => setOpen(!open)}
-                            className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-500 focus:border-blue-500 focus:outline-none"
+                            className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 font-semibold transition hover:border-blue-500 focus:border-blue-500 focus:outline-none"
                         >
-                            <span>
-                                {role === "admin"
-                                    ? "University Admin / TPO"
-                                    : "Student"}
-                            </span>
+                            <div className="flex items-center gap-3">
+                                {roleOptions.find((item) => item.value === role)?.icon}
+                                <span>
+                                    {roleOptions.find((item) => item.value === role)?.label}
+                                </span>
+                            </div>
 
                             <ChevronDown
                                 size={18}
@@ -100,36 +106,25 @@ export default function LoginPage({ onLogin }) {
                         </button>
 
                         {open && (
-                            <div className="absolute left-0 right-0 z-20 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setRole("admin");
-                                        setOpen(false);
-                                    }}
-                                    className={`block w-full px-4 py-3 text-left transition hover:bg-blue-50 ${
-                                        role === "admin"
-                                            ? "bg-blue-100 font-semibold text-blue-600"
-                                            : ""
-                                    }`}
-                                >
-                                    University Admin / TPO
-                                </button>
-
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setRole("student");
-                                        setOpen(false);
-                                    }}
-                                    className={`block w-full px-4 py-3 text-left transition hover:bg-blue-50 ${
-                                        role === "student"
-                                            ? "bg-blue-100 font-semibold text-blue-600"
-                                            : ""
-                                    }`}
-                                >
-                                    Student
-                                </button>
+                            <div className="absolute left-0 right-0 z-20 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
+                                {roleOptions.map((option) => (
+                                    <button
+                                        key={option.value}
+                                        type="button"
+                                        onClick={() => {
+                                            setRole(option.value);
+                                            setOpen(false);
+                                        }}
+                                        className={`flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold transition hover:bg-blue-50 ${
+                                            role === option.value
+                                                ? "bg-blue-50 text-blue-600"
+                                                : "text-slate-700"
+                                        }`}
+                                    >
+                                        {option.icon}
+                                        <span>{option.label}</span>
+                                    </button>
+                                ))}
                             </div>
                         )}
                     </div>
