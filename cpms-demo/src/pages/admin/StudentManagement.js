@@ -5,7 +5,7 @@ import { useNotice } from "../../NoticeContext";
 import { address } from "motion/react-client";
 
 const StudentManagement = () => {
-    // const universityId = JSON.parse(localStorage.getItem("user") || "null")?.university;
+    const universityId = JSON.parse(localStorage.getItem("user") || "null")?.universityId;
 
     const [students, setStudents] = useState([]);
     const [departments, setDepartments] = useState([]);
@@ -17,11 +17,11 @@ const StudentManagement = () => {
     const fetchStudents = useCallback( async () => {
         try {
             const res = await API.get("/api/Student");
-            setStudents(res.data);
+            setStudents(res.data.data);
             const dept = await API.get("/api/Department");
-            setDepartments(dept.data);
+            setDepartments(dept.data.data);
             const crs = await API.get("/api/Course");
-            setCourse(crs.data);
+            setCourse(crs.data.data);
         } catch {
             triggerNotice("Failed to fetch students", "error");
         }
@@ -44,10 +44,11 @@ const StudentManagement = () => {
                 activeBacklog: Number(data.activeBacklog),
                 passingYear: Number(data.passingYear),
                 password: "123123",
-                universityId: 1,
+                universityId: universityId,
                 departmentId: 1,
                 courseId: 1,
-                address: "-"
+                address: "-",
+                roleId: 2
             }
 
 

@@ -10,7 +10,7 @@ function StudentPlacementDrive() {
   const fetchDrives = useCallback(async () => {
     try {
       const res = await API.get("/api/PlacementDrive");
-      setDrives(Array.isArray(res.data) ? res.data : []);
+      setDrives(res.data.data);
     } catch {
       triggerNotice("Failed to fetch placement drives", "error");
     }

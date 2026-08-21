@@ -15,11 +15,9 @@ function StudentPlacementManagement() {
         API.get("/api/Application"),
       ]);
 
-      const driveList = Array.isArray(driveRes.data) ? driveRes.data : [];
-      const applicationList = Array.isArray(applicationRes.data) ? applicationRes.data : [];
-
-      setDrives(driveList);
-      setApplications(applicationList);
+     
+      setDrives(driveRes.data.data);
+      setApplications(applicationRes.data.data);
     } catch {
       triggerNotice("Failed to fetch placement data", "error");
     }

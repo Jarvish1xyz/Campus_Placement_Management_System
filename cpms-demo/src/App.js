@@ -38,18 +38,13 @@ function App() {
     setAuthLoading(false);
   }, []);
 
-  const handleAuthChange = (role) => {
-    localStorage.setItem("token","HelloMyNameIsMilan");
+  const handleAuthChange = () => {
     const token = localStorage.getItem("token");
-    const user = {
-      role: role
-      // role: "company"
-    }
-    localStorage.setItem("user",JSON.stringify(user));
-    const storedUser = JSON.parse(localStorage.getItem("user") || "null");
+    const user = JSON.parse(localStorage.getItem("user") || "null");
 
     setIsLogin(!!token);
-    setUser(storedUser);
+    setUser(user);
+    console.log(user.roleName);
   };
 
   const handleLogout = () => {
@@ -80,11 +75,11 @@ function App() {
             <Route path="/" element={<Layout onLogout={handleLogout} />}>
 
               <Route index element={
-                user?.role === "admin" ? (
+                user?.roleName === "admin" ? (
                   <AdminDashboard />
-                ) : user?.role === "student" ? (
+                ) : user?.roleName === "student" ? (
                   <StudentDashboard />
-                ) : user?.role === "company" ? (
+                ) : user?.roleName === "company" ? (
                   <CompanyDashboard />
                 ) : (
                   <Navigate to="/login" />
@@ -92,21 +87,21 @@ function App() {
               }
               />
 
-              {user?.role === "admin" && (
+              {user?.roleName === "admin" && (
                 <>
                   <Route path="/students" element={<StudentPage />} />
                   <Route path="/companies" element={<CompanyManagement />} />
                 </>
               )}
 
-              {user?.role === "student" && (
+              {user?.roleName === "student" && (
                 <>
                   <Route path="/placement-drive" element={<StudentPlacementDrive />} />
                   <Route path="/applications" element={<StudentApplication />} />
                 </>
               )}
 
-              {user?.role === "company" && (
+              {user?.roleName === "company" && (
                 <>
                   <Route path="/company-dashboard" element={<CompanyDashboard />} />
                   <Route path="/company-placement-drive" element={<CompanyPlacementDrive />} />

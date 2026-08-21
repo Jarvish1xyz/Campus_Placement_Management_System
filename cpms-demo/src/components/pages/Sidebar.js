@@ -29,19 +29,19 @@ function Sidebar({ isCollapsed, isClicked, onLogout }) {
     ],
   };
 
-  const icons = roleMenus[user.role] || [];
+  const icons = roleMenus[user.roleName] || [];
 
   const handelNavigate = () =>  {
-    if(user.role === "admin") navigate("/admin/profile");
-    else if(user.role === "company") navigate("/company/profile");
-    else if(user.role === "student") navigate("/student/profile");
+    if(user.roleName === "admin") navigate("/admin/profile");
+    else if(user.roleName === "company") navigate("/company/profile");
+    else if(user.roleName === "student") navigate("/student/profile");
     isClicked();
   }
   
   const checkPath = () => {
-    if(user.role === "admin" && pathname === "/admin/profile") return true;
-    else if(user.role === "company" && pathname === "/company/profile") return true;
-    else if(user.role === "student" && pathname === "/student/profile") return true;
+    if(user.roleName === "admin" && pathname === "/admin/profile") return true;
+    else if(user.roleName === "company" && pathname === "/company/profile") return true;
+    else if(user.roleName === "student" && pathname === "/student/profile") return true;
     return false;
   }
 

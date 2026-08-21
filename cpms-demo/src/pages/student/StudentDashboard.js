@@ -14,8 +14,8 @@ function StudentDashboard() {
         API.get("/api/PlacementDrive"),
         API.get("/api/Application"),
       ]);
-      setDrives(Array.isArray(driveRes.data) ? driveRes.data : []);
-      setApplications(Array.isArray(applicationRes.data) ? applicationRes.data : []);
+      setDrives(driveRes.data.data);
+      setApplications(applicationRes.data.data);
     } catch {
       triggerNotice("Failed to fetch student dashboard data", "error");
     }

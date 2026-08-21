@@ -27,23 +27,21 @@ const RegistrationPage = () => {
         mobileNumber: formData.uniPhone,
       });
 
-      console.log(uniRes);
-      console.log(uniRes.data.id);
-      
       // 2. Create Admin
-      await API.post("/api/User", {
+      const adminRes = await API.post("/api/Admin", {
         name: formData.adminName,
         email: formData.adminEmail,
         password: formData.password,
         roleId: 1,
-        universityId: uniRes.data.id,
+        universityId: uniRes.data.data.id,
         mobileNumber: "0000000000"
       });
 
       triggerNotice("System Deployed Successfully!", "success");
       navigate("/login");
     } catch (err) {
-      console.log(err.message);
+      console.log(err);
+      // triggerNotice("")
     }
   };
 

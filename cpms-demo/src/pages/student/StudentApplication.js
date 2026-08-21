@@ -17,8 +17,8 @@ function StudentApplication() {
         API.get("/api/Application"),
       ]);
 
-      setDrives(Array.isArray(driveRes.data) ? driveRes.data : []);
-      setApplications(Array.isArray(applicationRes.data) ? applicationRes.data : []);
+      setDrives(driveRes.data.data);
+      setApplications(applicationRes.data.data);
     } catch {
       triggerNotice("Failed to fetch application data", "error");
     }

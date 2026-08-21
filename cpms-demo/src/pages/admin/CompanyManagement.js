@@ -15,7 +15,7 @@ const CompanyManagement = () => {
     const fetchCompanies = useCallback( async () => {
         try {
             const res = await API.get("/api/Company");
-            setCompanies(res.data);
+            setCompanies(res.data.data);
         } catch {
             triggerNotice("Failed to fetch companies", "error");
         }

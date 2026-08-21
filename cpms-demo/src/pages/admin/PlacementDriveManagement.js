@@ -11,9 +11,9 @@ const PlacementDriveManagement = () => {
     const fetchDrives = useCallback(async () => {
         try {
             const storedDrives = await API.get("/api/PlacementDrive");
-            setDrives(storedDrives);
+            setDrives(storedDrives.data.data);
             const cmp = await API.get("/api/Company");
-            setCompanies(cmp);
+            setCompanies(cmp.data.data);
         } catch {
             triggerNotice("Failed to fetch placement drives", "error");
         }

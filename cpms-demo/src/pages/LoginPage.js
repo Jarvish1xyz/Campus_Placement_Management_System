@@ -6,6 +6,7 @@ import API from "../api";
 
 export default function LoginPage({ onLogin }) {
     const [role, setRole] = useState("admin");
+    // const [roleName, setRoleName] = useState();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -14,9 +15,9 @@ export default function LoginPage({ onLogin }) {
 
     const dropdownRef = useRef(null);
     const roleOptions = [
-        { value: "admin", label: "University Admin / TPO", icon: <ShieldCheck size={18} className="text-blue-600" /> },
-        { value: "student", label: "Student", icon: <UserRound size={18} className="text-blue-600" /> },
-        { value: "company", label: "Company", icon: <Building2 size={18} className="text-blue-600" /> },
+        { id: 1, value: "admin", label: "University Admin / TPO", icon: <ShieldCheck size={18} className="text-blue-600" /> },
+        { id: 2, value: "student", label: "Student", icon: <UserRound size={18} className="text-blue-600" /> },
+        { id: 3, value: "company", label: "Company", icon: <Building2 size={18} className="text-blue-600" /> },
     ];
 
     useEffect(() => {
@@ -36,27 +37,34 @@ export default function LoginPage({ onLogin }) {
     }, []);
 
     const submit = async (e) => {
-        e.preventDefault();
-        setError("");
-
-        if (!email || !password) {
-            return setError("Email and Password are required.");
+        try {
+            e.preventDefault();
+            setError("");
+    
+            if (!email || !password) {
+                return setError("Email and Password are required.");
+            }
+    
+            if (!/^\S+@\S+\.\S+$/.test(email)) {
+                return setError("Enter a valid email address.");
+            }
+    
+            const login = await API.post("/api/Auth", {
+                email: email,
+                password: password,
+                roleId: roleOptions.find(r => r.value == role).id
+            })
+    
+            console.log(login);
+            localStorage.setItem("token", "MilanSinha");
+            localStorage.setItem("user", JSON.stringify(login.data));
+    
+            onLogin();
+            navigate("/");
         }
+        catch(err) {
 
-        if (!/^\S+@\S+\.\S+$/.test(email)) {
-            return setError("Enter a valid email address.");
         }
-
-        // const login = await API.post("/api/Auth", {
-        //     email: email,
-        //     password: password,
-        //     roleId: (role==="admin") ? 1 : 2
-        // })
-
-        // console.log(login);
-
-        onLogin(role);
-        navigate("/");
     };
 
     return (
